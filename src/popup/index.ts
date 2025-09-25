@@ -43,7 +43,7 @@ class PopupUI {
         llmConfig: {
           provider: 'openai',
           apiKey: '',
-          model: 'gpt-4o'
+          model: 'gpt-5'
         }
       });
     }
@@ -65,11 +65,11 @@ class PopupUI {
     const elements = this.form.elements as any;
 
     // Ensure we have llmConfig object
-    const llmConfig = settings.llmConfig || { provider: 'openai', apiKey: '', model: 'gpt-4o' };
+    const llmConfig = settings.llmConfig || { provider: 'openai', apiKey: '', model: 'gpt-5' };
 
     elements.provider.value = llmConfig.provider || 'openai';
     elements.apiKey.value = llmConfig.apiKey || '';
-    elements.model.value = llmConfig.model || 'gpt-4o';
+    elements.model.value = llmConfig.model || 'gpt-5';
     elements.enabled.checked = settings.enabled !== false; // Default to true
     elements.autoDetect.checked = settings.autoDetect !== false; // Default to true
     elements.showIcon.checked = settings.showIcon !== false; // Default to true
@@ -119,14 +119,14 @@ class PopupUI {
 
       // Set default OpenAI model
       const modelSelect = document.getElementById('model') as HTMLSelectElement;
-      modelSelect.value = 'gpt-4o';
+      modelSelect.value = 'gpt-5';
     } else if (provider === 'anthropic') {
       openaiGroup.style.display = 'none';
       claudeGroup.style.display = '';
 
       // Set default Claude model
       const modelSelect = document.getElementById('model') as HTMLSelectElement;
-      modelSelect.value = 'claude-3-5-sonnet-20241022';
+      modelSelect.value = 'claude-opus-4-1-20250805';
     }
   }
 

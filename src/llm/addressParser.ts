@@ -114,7 +114,7 @@ Return "false" for:
       throw new Error('OpenAI client not initialized');
     }
 
-    const model = this.config.model || 'gpt-4o';
+    const model = this.config.model || 'gpt-5';
     const requestParams: any = {
       model: model,
       messages: [
@@ -122,10 +122,17 @@ Return "false" for:
           role: 'user',
           content: prompt
         }
-      ],
-      max_tokens: 500,
-      temperature: 0.1
+      ]
     };
+
+    // GPT-5 models require max_completion_tokens and don't support temperature
+    if (model.startsWith('gpt-5')) {
+      requestParams.max_completion_tokens = 2000; // Increased token limit
+      requestParams.reasoning_effort = "low"; // Use low reasoning effort for faster responses
+    } else {
+      requestParams.max_tokens = 500;
+      requestParams.temperature = 0.1;
+    }
 
     const response = await this.openai.chat.completions.create(requestParams);
 
@@ -138,7 +145,7 @@ Return "false" for:
     }
 
     const response = await this.anthropic.messages.create({
-      model: this.config.model || 'claude-3-5-sonnet-20241022',
+      model: this.config.model || 'claude-sonnet-4-20250514',
       max_tokens: 500,
       temperature: 0.1,
       messages: [
@@ -170,7 +177,7 @@ Return "false" for:
         fullAddress: originalText
       };
     } catch (error) {
-      console.error('Failed to parse LLM response:', error, response);
+      console.error('Failed to parse LLM response:', error, 'Response:', response);
       return null;
     }
   }

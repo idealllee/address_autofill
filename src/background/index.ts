@@ -24,7 +24,7 @@ class BackgroundService {
       llmConfig: {
         provider: 'openai' as const,
         apiKey: '',
-        model: 'gpt-4o'
+        model: 'gpt-5'
       }
     }) as ExtensionSettings;
 

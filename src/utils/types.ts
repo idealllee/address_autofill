@@ -36,13 +36,15 @@ export interface LLMConfig {
 }
 
 export const OPENAI_MODELS = [
-  { id: 'gpt-4o', name: 'GPT-4o (Latest)', description: 'Most capable multimodal model' },
-  { id: 'gpt-4o-mini', name: 'GPT-4o Mini', description: 'Cost-effective smart model' }
+  { id: 'gpt-5', name: 'GPT-5 (Latest)', description: 'Most advanced model with 94.6% on AIME 2025' },
+  { id: 'gpt-5-mini', name: 'GPT-5 Mini', description: 'Mid-tier model balancing performance and cost' },
+  { id: 'gpt-5-nano', name: 'GPT-5 Nano', description: 'Fastest and most affordable GPT-5 model' },
+  { id: 'gpt-5-chat-latest', name: 'GPT-5 Chat Latest', description: 'Non-reasoning GPT-5 model for general tasks' }
 ] as const;
 
 export const CLAUDE_MODELS = [
-  { id: 'claude-3-5-sonnet-20241022', name: 'Claude 3.5 Sonnet', description: 'Most capable model for complex tasks' },
-  { id: 'claude-3-5-haiku-20241022', name: 'Claude 3.5 Haiku', description: 'Fast and cost-effective' }
+  { id: 'claude-opus-4-1-20250805', name: 'Claude Opus 4.1 (Latest)', description: 'Most capable model, best for complex analysis' },
+  { id: 'claude-sonnet-4-20250514', name: 'Claude Sonnet 4', description: 'High-performance with enhanced reasoning and tool use' }
 ] as const;
 
 export interface ExtensionSettings {

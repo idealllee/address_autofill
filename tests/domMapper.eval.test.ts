@@ -2,7 +2,7 @@
  * DOM Mapper Evaluation Tests with Real LLM Calls
  *
  * This file contains comprehensive evaluation tests that make actual API calls
- * to OpenAI GPT-4o and Claude 3.5 Sonnet models to evaluate the
+ * to OpenAI GPT-5 and Claude Sonnet 4 models to evaluate the
  * DOM field mapping capabilities with real-world HTML forms.
  *
  * Run with: npm run test:eval
@@ -225,7 +225,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
     return dom.window.document;
   }
 
-  describe('GPT-4o DOM Field Mapping', () => {
+  describe('GPT-5 DOM Field Mapping', () => {
     let mapper: DOMMapper;
 
     beforeAll(() => {
@@ -237,7 +237,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
       const config: LLMConfig = {
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       };
       mapper = new DOMMapper(config);
     });
@@ -275,7 +275,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
     }, 15000);
   });
 
-  describe('Claude 3.5 Sonnet DOM Field Mapping', () => {
+  describe('Claude Sonnet 4 DOM Field Mapping', () => {
     let mapper: DOMMapper;
 
     beforeAll(() => {
@@ -287,7 +287,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
       const config: LLMConfig = {
         provider: 'anthropic',
         apiKey: CLAUDE_API_KEY,
-        model: 'claude-3-5-sonnet-20241022'
+        model: 'claude-sonnet-4-20250514'
       };
       mapper = new DOMMapper(config);
     });
@@ -367,7 +367,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
       const mapper = new DOMMapper({
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       });
 
       const html = `
@@ -402,19 +402,19 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
   });
 
   describe('Cross-Model Consistency Tests', () => {
-    test('GPT-4o vs Claude 3.5 Sonnet field mapping consistency', async () => {
+    test('GPT-5 vs Claude Sonnet 4 field mapping consistency', async () => {
       if (skipOpenAI || skipClaude) return;
 
       const openaiMapper = new DOMMapper({
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       });
 
       const claudeMapper = new DOMMapper({
         provider: 'anthropic',
         apiKey: CLAUDE_API_KEY,
-        model: 'claude-3-5-sonnet-20241022'
+        model: 'claude-sonnet-4-20250514'
       });
 
       const html = `
@@ -454,7 +454,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
       const mapper = new DOMMapper({
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       });
 
       const html = `
@@ -483,7 +483,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
       const mapper = new DOMMapper({
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       });
 
       const html = '<form></form>';
@@ -499,7 +499,7 @@ describe('DOMMapper - Real LLM Evaluation Tests', () => {
       const mapper = new DOMMapper({
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       });
 
       const html = `

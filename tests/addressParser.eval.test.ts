@@ -2,7 +2,7 @@
  * Address Parser Evaluation Tests with Real LLM Calls
  *
  * This file contains comprehensive evaluation tests that make actual API calls
- * to OpenAI GPT-5 and Claude Sonnet 4/Opus 4.1 models to evaluate the
+ * to OpenAI GPT-5 and Claude Sonnet 4 models to evaluate the
  * address parsing capabilities with real-world input/output pairs.
  *
  * Run with: npm run test:eval
@@ -128,7 +128,7 @@ describe('AddressParser - Real LLM Evaluation Tests', () => {
     { input: 'Meeting at 3 PM tomorrow', expected: false }
   ];
 
-  describe('GPT-4o Address Parsing', () => {
+  describe('GPT-5 Address Parsing', () => {
     let parser: AddressParser;
 
     beforeAll(() => {
@@ -140,7 +140,7 @@ describe('AddressParser - Real LLM Evaluation Tests', () => {
       const config: LLMConfig = {
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       };
       parser = new AddressParser(config);
     });
@@ -176,7 +176,7 @@ describe('AddressParser - Real LLM Evaluation Tests', () => {
     }, 15000);
   });
 
-  describe('Claude 3.5 Sonnet Address Parsing', () => {
+  describe('Claude Sonnet 4 Address Parsing', () => {
     let parser: AddressParser;
 
     beforeAll(() => {
@@ -188,7 +188,7 @@ describe('AddressParser - Real LLM Evaluation Tests', () => {
       const config: LLMConfig = {
         provider: 'anthropic',
         apiKey: CLAUDE_API_KEY,
-        model: 'claude-3-5-sonnet-20241022'
+        model: 'claude-sonnet-4-20250514'
       };
       parser = new AddressParser(config);
     });
@@ -227,19 +227,19 @@ describe('AddressParser - Real LLM Evaluation Tests', () => {
   // Claude Opus 4.1 test removed - model not yet available
 
   describe('Cross-Model Consistency Tests', () => {
-    test('GPT-4o vs Claude 3.5 Sonnet consistency', async () => {
+    test('GPT-5 vs Claude Sonnet 4 consistency', async () => {
       if (skipOpenAI || skipClaude) return;
 
       const openaiParser = new AddressParser({
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       });
 
       const claudeParser = new AddressParser({
         provider: 'anthropic',
         apiKey: CLAUDE_API_KEY,
-        model: 'claude-3-5-sonnet-20241022'
+        model: 'claude-sonnet-4-20250514'
       });
 
       const testAddress = '123 Main Street, New York, NY 10001';
@@ -266,7 +266,7 @@ describe('AddressParser - Real LLM Evaluation Tests', () => {
       const parser = new AddressParser({
         provider: 'openai',
         apiKey: OPENAI_API_KEY,
-        model: 'gpt-4o'
+        model: 'gpt-5'
       });
 
       const testAddress = '123 Main Street, New York, NY 10001';
