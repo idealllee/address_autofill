@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Address AutoFill",
+  "version": "1.0.0",
+  "description": "Auto-fill address forms using AI-powered clipboard detection and parsing",
+
+  "permissions": [
+    "clipboardRead",
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*"
+  ],
+
+  "background": {
+    "service_worker": "dist/background/index.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content/index.js"],
+      "css": ["dist/content/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "dist/popup/index.html",
+    "default_title": "Address AutoFill Settings"
+  },
+
+  "icons": {
+    "16": "dist/icons/icon16.png",
+    "48": "dist/icons/icon48.png",
+    "128": "dist/icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

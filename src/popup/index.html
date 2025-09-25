@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Address AutoFill Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 350px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    .header {
+      background: #4285f4;
+      color: white;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .setting-group {
+      margin-bottom: 20px;
+    }
+
+    .setting-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #3c4043;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #4285f4;
+      box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      font-weight: normal;
+    }
+
+    .button {
+      width: 100%;
+      padding: 10px;
+      background: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .button:hover {
+      background: #3367d6;
+    }
+
+    .button:disabled {
+      background: #dadce0;
+      color: #5f6368;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .status.success {
+      background: #e8f5e8;
+      color: #137333;
+      border: 1px solid #ceead6;
+    }
+
+    .status.error {
+      background: #fce8e6;
+      color: #d93025;
+      border: 1px solid #f9dedc;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: #5f6368;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .divider {
+      height: 1px;
+      background: #dadce0;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Address AutoFill</h1>
+    <p>AI-powered form filling</p>
+  </div>
+
+  <div class="content">
+    <form id="settingsForm">
+      <div class="setting-group">
+        <label for="apiProvider">LLM Provider</label>
+        <select id="apiProvider" name="provider">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic Claude</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="apiKey">API Key</label>
+        <input type="password" id="apiKey" name="apiKey" placeholder="Enter your API key">
+        <div class="help-text">
+          Your API key is stored locally and used only for address parsing.
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label for="model">Model</label>
+        <select id="model" name="model">
+          <!-- OpenAI Models -->
+          <optgroup label="OpenAI GPT-4" id="openai-models">
+            <option value="gpt-4o" selected>GPT-4o (Latest)</option>
+            <option value="gpt-4o-mini">GPT-4o Mini</option>
+          </optgroup>
+          <!-- Claude Models -->
+          <optgroup label="Anthropic Claude 3.5" id="claude-models" style="display: none;">
+            <option value="claude-3-5-sonnet-20241022" selected>Claude 3.5 Sonnet</option>
+            <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="setting-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="enabled" name="enabled">
+          <label for="enabled">Enable extension</label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="autoDetect" name="autoDetect">
+          <label for="autoDetect">Auto-detect address forms</label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="showIcon" name="showIcon">
+          <label for="showIcon">Show auto-fill icon</label>
+        </div>
+      </div>
+
+      <button type="submit" class="button" id="saveButton">
+        Save Settings
+      </button>
+
+      <div id="status" class="status" style="display: none;"></div>
+    </form>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

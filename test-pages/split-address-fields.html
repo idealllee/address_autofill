@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DetailForm Pro - Property Registration</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: #4a5568;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+        .content {
+            padding: 32px;
+        }
+        .form-section {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+            background: #fafafa;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+        .field-group {
+            margin-bottom: 16px;
+        }
+        .field-row {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .field-row.cols-2 { grid-template-columns: 1fr 1fr; }
+        .field-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .field-row.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+        .field-row.custom { grid-template-columns: 80px 1fr 120px 80px; }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.1);
+        }
+        .required::after {
+            content: " *";
+            color: #e53e3e;
+        }
+        .submit-btn {
+            background: #38a169;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+        .help-text {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 2px;
+            font-style: italic;
+        }
+        .field-label-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .inline-input {
+            flex: 1;
+            margin: 0 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 DetailForm Pro</h1>
+            <p>Property & Business Registration System</p>
+        </div>
+
+        <div class="content">
+            <form>
+                <!-- Highly Granular Address Fields -->
+                <div class="form-section">
+                    <div class="section-title">📍 Detailed Address Components</div>
+
+                    <!-- Street Number and Name Separate -->
+                    <div class="field-row custom">
+                        <div>
+                            <label for="street_number" class="required">Street #</label>
+                            <input type="text" id="street_number" name="street_number" placeholder="123" required>
+                            <div class="help-text">Number only</div>
+                        </div>
+                        <div>
+                            <label for="street_name" class="required">Street Name</label>
+                            <input type="text" id="street_name" name="street_name" placeholder="Main Street" required>
+                            <div class="help-text">Name without number</div>
+                        </div>
+                        <div>
+                            <label for="street_type">Street Type</label>
+                            <select id="street_type" name="street_type">
+                                <option value="">Type</option>
+                                <option value="ST">Street</option>
+                                <option value="AVE">Avenue</option>
+                                <option value="BLVD">Boulevard</option>
+                                <option value="RD">Road</option>
+                                <option value="LN">Lane</option>
+                                <option value="DR">Drive</option>
+                                <option value="CT">Court</option>
+                                <option value="PL">Place</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="direction">Direction</label>
+                            <select id="direction" name="direction">
+                                <option value="">Dir</option>
+                                <option value="N">N</option>
+                                <option value="S">S</option>
+                                <option value="E">E</option>
+                                <option value="W">W</option>
+                                <option value="NE">NE</option>
+                                <option value="NW">NW</option>
+                                <option value="SE">SE</option>
+                                <option value="SW">SW</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Unit Information -->
+                    <div class="field-row cols-4">
+                        <div>
+                            <label for="unit_type">Unit Type</label>
+                            <select id="unit_type" name="unit_type">
+                                <option value="">Unit Type</option>
+                                <option value="APT">Apartment</option>
+                                <option value="STE">Suite</option>
+                                <option value="UNIT">Unit</option>
+                                <option value="FL">Floor</option>
+                                <option value="RM">Room</option>
+                                <option value="BLDG">Building</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="unit_number">Unit Number</label>
+                            <input type="text" id="unit_number" name="unit_number" placeholder="4B">
+                        </div>
+                        <div>
+                            <label for="building_name">Building Name</label>
+                            <input type="text" id="building_name" name="building_name" placeholder="Tower A">
+                        </div>
+                        <div>
+                            <label for="floor_number">Floor</label>
+                            <input type="text" id="floor_number" name="floor_number" placeholder="15">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Geographic Information -->
+                <div class="form-section">
+                    <div class="section-title">🗺️ Geographic Details</div>
+
+                    <div class="field-row cols-2">
+                        <div>
+                            <label for="municipality" class="required">City/Municipality</label>
+                            <input type="text" id="municipality" name="municipality" placeholder="New York" required>
+                        </div>
+                        <div>
+                            <label for="neighborhood">Neighborhood/District</label>
+                            <input type="text" id="neighborhood" name="neighborhood" placeholder="Manhattan">
+                        </div>
+                    </div>
+
+                    <div class="field-row cols-3">
+                        <div>
+                            <label for="county" class="required">County</label>
+                            <input type="text" id="county" name="county" placeholder="New York County" required>
+                        </div>
+                        <div>
+                            <label for="state_code" class="required">State</label>
+                            <select id="state_code" name="state_code" required>
+                                <option value="">State</option>
+                                <option value="AL">Alabama</option>
+                                <option value="CA">California</option>
+                                <option value="FL">Florida</option>
+                                <option value="NY">New York</option>
+                                <option value="TX">Texas</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="country_code" class="required">Country</label>
+                            <select id="country_code" name="country_code" required>
+                                <option value="US" selected>United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="MX">Mexico</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Postal Information -->
+                <div class="form-section">
+                    <div class="section-title">📮 Postal Codes</div>
+
+                    <div class="field-row cols-3">
+                        <div>
+                            <label for="zip_code_main" class="required">ZIP Code</label>
+                            <input type="text" id="zip_code_main" name="zip_code_main" placeholder="10001" maxlength="5" required>
+                            <div class="help-text">5-digit ZIP</div>
+                        </div>
+                        <div>
+                            <label for="zip_code_ext">ZIP+4 Extension</label>
+                            <input type="text" id="zip_code_ext" name="zip_code_ext" placeholder="1234" maxlength="4">
+                            <div class="help-text">4-digit extension</div>
+                        </div>
+                        <div>
+                            <label for="delivery_point">Delivery Point</label>
+                            <input type="text" id="delivery_point" name="delivery_point" placeholder="12">
+                            <div class="help-text">USPS delivery point</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alternative Address Formats -->
+                <div class="form-section">
+                    <div class="section-title">📝 Alternative Formats</div>
+
+                    <div class="field-group">
+                        <label for="full_address_line">Complete Address (Single Line)</label>
+                        <input type="text" id="full_address_line" name="full_address_line" placeholder="123 Main Street, Apt 4B, New York, NY 10001">
+                        <div class="help-text">Full address as single string</div>
+                    </div>
+
+                    <div class="field-row cols-2">
+                        <div>
+                            <label for="addr_line_1_alt">Address Line 1 (Alternative)</label>
+                            <input type="text" id="addr_line_1_alt" name="addr_line_1_alt" placeholder="123 Main Street">
+                        </div>
+                        <div>
+                            <label for="addr_line_2_alt">Address Line 2 (Alternative)</label>
+                            <input type="text" id="addr_line_2_alt" name="addr_line_2_alt" placeholder="Apt 4B">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Administrative Fields -->
+                <div class="form-section">
+                    <div class="section-title">⚙️ Administrative Information</div>
+
+                    <div class="field-row cols-3">
+                        <div>
+                            <label for="census_tract">Census Tract</label>
+                            <input type="text" id="census_tract" name="census_tract" placeholder="36.061.001401">
+                            <div class="help-text">Government census data</div>
+                        </div>
+                        <div>
+                            <label for="congressional_district">Congressional District</label>
+                            <input type="text" id="congressional_district" name="congressional_district" placeholder="NY-12">
+                        </div>
+                        <div>
+                            <label for="time_zone">Time Zone</label>
+                            <select id="time_zone" name="time_zone">
+                                <option value="">Time Zone</option>
+                                <option value="EST">Eastern</option>
+                                <option value="CST">Central</option>
+                                <option value="MST">Mountain</option>
+                                <option value="PST">Pacific</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-row cols-2">
+                        <div>
+                            <label for="latitude">Latitude</label>
+                            <input type="text" id="latitude" name="latitude" placeholder="40.7589">
+                            <div class="help-text">Decimal degrees</div>
+                        </div>
+                        <div>
+                            <label for="longitude">Longitude</label>
+                            <input type="text" id="longitude" name="longitude" placeholder="-73.9851">
+                            <div class="help-text">Decimal degrees</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Detailed Address Information</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auto-format ZIP code
+        document.getElementById('zip_code_main').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        document.getElementById('zip_code_ext').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Combine street components
+        function updateFullAddress() {
+            const number = document.getElementById('street_number').value;
+            const name = document.getElementById('street_name').value;
+            const type = document.getElementById('street_type').value;
+            const direction = document.getElementById('direction').value;
+
+            let street = [number, name, type, direction].filter(x => x).join(' ');
+
+            const unitType = document.getElementById('unit_type').value;
+            const unitNumber = document.getElementById('unit_number').value;
+            let unit = unitType && unitNumber ? `${unitType} ${unitNumber}` : '';
+
+            const city = document.getElementById('municipality').value;
+            const state = document.getElementById('state_code').value;
+            const zip = document.getElementById('zip_code_main').value;
+            const zipExt = document.getElementById('zip_code_ext').value;
+
+            let fullZip = zip;
+            if (zipExt) fullZip += `-${zipExt}`;
+
+            let fullAddress = [street, unit, city, state && zip ? `${state} ${fullZip}` : ''].filter(x => x).join(', ');
+
+            document.getElementById('full_address_line').value = fullAddress;
+        }
+
+        // Add event listeners to update full address
+        ['street_number', 'street_name', 'street_type', 'direction', 'unit_type', 'unit_number', 'municipality', 'state_code', 'zip_code_main', 'zip_code_ext'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateFullAddress);
+            document.getElementById(id).addEventListener('change', updateFullAddress);
+        });
+
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Demo form - Detailed address information would be processed in real application!');
+        });
+    </script>
+</body>
+</html>

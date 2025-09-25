@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address AutoFill - Test Pages</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 42px;
+            margin: 0 0 16px 0;
+            color: #1a202c;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 18px;
+            color: #718096;
+            margin: 0;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .test-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+        .test-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        .test-card h3 {
+            margin: 0 0 12px 0;
+            color: #2d3748;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .test-card p {
+            color: #4a5568;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+        .test-features {
+            margin-bottom: 20px;
+        }
+        .test-features ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        .test-features li {
+            color: #4a5568;
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        .test-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+        }
+        .instructions {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .instructions h3 {
+            margin: 0 0 16px 0;
+            color: #2a5598;
+            font-size: 20px;
+        }
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+            line-height: 1.6;
+            color: #2c5282;
+        }
+        .sample-addresses {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .sample-addresses h3 {
+            margin: 0 0 16px 0;
+            color: #22543d;
+            font-size: 20px;
+        }
+        .address-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .address-sample {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #48bb78;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .address-label {
+            font-weight: bold;
+            color: #22543d;
+            margin-bottom: 4px;
+        }
+        .emoji {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Address AutoFill Test Pages</h1>
+            <p>Test the AI-powered address auto-filling extension with various form patterns</p>
+        </div>
+
+        <div class="instructions">
+            <h3>🚀 How to Test the Extension</h3>
+            <ol>
+                <li><strong>Install the Extension:</strong> Load the extension in Chrome developer mode</li>
+                <li><strong>Configure API Key:</strong> Click the extension icon and add your OpenAI GPT-5 or Claude 4 API key</li>
+                <li><strong>Copy Sample Address:</strong> Use one of the sample addresses below</li>
+                <li><strong>Visit Test Page:</strong> Click on any test form below</li>
+                <li><strong>Watch the Magic:</strong> The extension will detect the address and show an auto-fill button</li>
+            </ol>
+        </div>
+
+        <div class="test-grid">
+            <div class="test-card">
+                <h3><span class="emoji">🛒</span>US E-commerce Checkout</h3>
+                <p>Standard American e-commerce checkout form with shipping address fields, typical of major online retailers.</p>
+                <div class="test-features">
+                    <strong>Tests:</strong>
+                    <ul>
+                        <li>Street address + apartment fields</li>
+                        <li>City, state dropdown, ZIP code</li>
+                        <li>Phone number field</li>
+                        <li>Mixed with payment fields</li>
+                    </ul>
+                </div>
+                <a href="us-ecommerce-checkout.html" class="test-button" target="_blank">Test US Checkout Form</a>
+            </div>
+
+            <div class="test-card">
+                <h3><span class="emoji">🇬🇧</span>UK Shipping Form</h3>
+                <p>British-style shipping form with postcode lookup functionality and UK-specific address conventions.</p>
+                <div class="test-features">
+                    <strong>Tests:</strong>
+                    <ul>
+                        <li>UK postcode format (SW1A 1AA)</li>
+                        <li>Town/City + County fields</li>
+                        <li>Address Line 1/2 structure</li>
+                        <li>Delivery instructions</li>
+                    </ul>
+                </div>
+                <a href="uk-shipping-form.html" class="test-button" target="_blank">Test UK Shipping Form</a>
+            </div>
+
+            <div class="test-card">
+                <h3><span class="emoji">🌍</span>International Address</h3>
+                <p>Global shipping form supporting multiple countries with dynamic address format hints and international conventions.</p>
+                <div class="test-features">
+                    <strong>Tests:</strong>
+                    <ul>
+                        <li>Multi-country format detection</li>
+                        <li>International postal codes</li>
+                        <li>State/Province/Region fields</li>
+                        <li>Customs reference numbers</li>
+                    </ul>
+                </div>
+                <a href="international-address-form.html" class="test-button" target="_blank">Test International Form</a>
+            </div>
+
+            <div class="test-card">
+                <h3><span class="emoji">🔧</span>Split Address Fields</h3>
+                <p>Highly detailed form with granular address components, testing the AI's ability to map complex field structures.</p>
+                <div class="test-features">
+                    <strong>Tests:</strong>
+                    <ul>
+                        <li>Separate street number + name</li>
+                        <li>Street type + direction fields</li>
+                        <li>Unit type + building details</li>
+                        <li>ZIP+4 extensions</li>
+                    </ul>
+                </div>
+                <a href="split-address-fields.html" class="test-button" target="_blank">Test Split Fields Form</a>
+            </div>
+
+            <div class="test-card">
+                <h3><span class="emoji">🏢</span>Business Registration</h3>
+                <p>Corporate registration form with multiple address types: primary business, mailing, and registered agent addresses.</p>
+                <div class="test-features">
+                    <strong>Tests:</strong>
+                    <ul>
+                        <li>Multiple address sections</li>
+                        <li>Business vs mailing addresses</li>
+                        <li>Registered agent information</li>
+                        <li>Tab-based address switching</li>
+                    </ul>
+                </div>
+                <a href="business-address-form.html" class="test-button" target="_blank">Test Business Form</a>
+            </div>
+        </div>
+
+        <div class="sample-addresses">
+            <h3>📋 Sample Addresses for Testing</h3>
+            <p>Copy these addresses to test the extension's parsing capabilities across different formats and languages:</p>
+
+            <div class="address-list">
+                <div class="address-sample">
+                    <div class="address-label">🇺🇸 US Address with Apartment:</div>
+                    123 Main Street, Apt 4B, New York, NY 10001
+                </div>
+
+                <div class="address-sample">
+                    <div class="address-label">🇬🇧 UK Address:</div>
+                    42 Baker Street, London, NW1 6XE, United Kingdom
+                </div>
+
+                <div class="address-sample">
+                    <div class="address-label">🇩🇪 German Address:</div>
+                    Musterstraße 123, 10115 Berlin, Deutschland
+                </div>
+
+                <div class="address-sample">
+                    <div class="address-label">🇯🇵 Japanese Address:</div>
+                    東京都渋谷区渋谷1-1-1
+                </div>
+
+                <div class="address-sample">
+                    <div class="address-label">🇨🇦 Canadian Address:</div>
+                    123 Maple Avenue, Toronto, ON M5V 3A8, Canada
+                </div>
+
+                <div class="address-sample">
+                    <div class="address-label">🇧🇷 Brazilian Address:</div>
+                    Rua das Flores, 123, São Paulo, SP 01310-100, Brasil
+                </div>
+
+                <div class="address-sample">
+                    <div class="address-label">🇫🇷 French Address:</div>
+                    123 Rue de la Paix, 75001 Paris, France
+                </div>
+
+                <div class="address-sample">
+                    <div class="address-label">🇦🇺 Australian Address:</div>
+                    123 Collins Street, Melbourne VIC 3000, Australia
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click-to-copy functionality for addresses
+        document.querySelectorAll('.address-sample').forEach(sample => {
+            sample.style.cursor = 'pointer';
+            sample.title = 'Click to copy address';
+
+            sample.addEventListener('click', function() {
+                const text = this.textContent.split('\n')[1].trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalBg = this.style.backgroundColor;
+                    this.style.backgroundColor = '#c6f6d5';
+                    this.style.transition = 'background-color 0.3s ease';
+
+                    setTimeout(() => {
+                        this.style.backgroundColor = originalBg;
+                    }, 1000);
+                }).catch(() => {
+                    console.log('Failed to copy address');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

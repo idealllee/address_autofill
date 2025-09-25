@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorpRegister - Business Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 32px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        .header p {
+            margin: 12px 0 0 0;
+            opacity: 0.9;
+            font-size: 18px;
+        }
+        .content {
+            padding: 40px;
+        }
+        .form-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 28px;
+            position: relative;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: grid;
+            gap: 20px;
+        }
+        .form-row.two { grid-template-columns: 1fr 1fr; }
+        .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+        .form-row.mixed { grid-template-columns: 2fr 1fr 1fr; }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .required::after {
+            content: " *";
+            color: #e53e3e;
+            font-weight: bold;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+        }
+        .help-text {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+        .address-toggle {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .toggle-btn {
+            padding: 8px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .toggle-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+        .address-section {
+            display: none;
+        }
+        .address-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 CorpRegister</h1>
+            <p>Professional Business Registration Platform</p>
+        </div>
+
+        <div class="content">
+            <form>
+                <!-- Business Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <span style="font-size: 24px;">🏛️</span>
+                        <div class="section-title">Business Entity Information</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-row two">
+                            <div>
+                                <label for="company_legal_name" class="required">Legal Business Name</label>
+                                <input type="text" id="company_legal_name" name="company_legal_name" placeholder="ACME Corporation Inc." required>
+                                <div class="help-text">Exact legal name as it appears on formation documents</div>
+                            </div>
+                            <div>
+                                <label for="dba_name">DBA / Trading Name</label>
+                                <input type="text" id="dba_name" name="dba_name" placeholder="ACME Solutions">
+                                <div class="help-text">"Doing Business As" name if different</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-row three">
+                            <div>
+                                <label for="business_type" class="required">Entity Type</label>
+                                <select id="business_type" name="business_type" required>
+                                    <option value="">Select Entity Type</option>
+                                    <option value="LLC">Limited Liability Company (LLC)</option>
+                                    <option value="CORP">Corporation</option>
+                                    <option value="SCORP">S-Corporation</option>
+                                    <option value="PARTNERSHIP">Partnership</option>
+                                    <option value="SOLE">Sole Proprietorship</option>
+                                    <option value="NONPROFIT">Non-Profit</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="ein_number">Federal EIN</label>
+                                <input type="text" id="ein_number" name="ein_number" placeholder="12-3456789" maxlength="10">
+                                <div class="help-text">Federal Tax ID Number</div>
+                            </div>
+                            <div>
+                                <label for="incorporation_state">State of Formation</label>
+                                <select id="incorporation_state" name="incorporation_state">
+                                    <option value="">Select State</option>
+                                    <option value="DE">Delaware</option>
+                                    <option value="NV">Nevada</option>
+                                    <option value="CA">California</option>
+                                    <option value="NY">New York</option>
+                                    <option value="FL">Florida</option>
+                                    <option value="TX">Texas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Type Selection -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <span style="font-size: 24px;">📍</span>
+                        <div class="section-title">Business Addresses</div>
+                    </div>
+
+                    <div class="address-toggle">
+                        <div class="toggle-btn active" data-address="primary">Primary Address</div>
+                        <div class="toggle-btn" data-address="mailing">Mailing Address</div>
+                        <div class="toggle-btn" data-address="registered">Registered Agent</div>
+                    </div>
+
+                    <!-- Primary Business Address -->
+                    <div class="address-section active" id="primary-address">
+                        <h4>🏢 Primary Business Address (Physical Location)</h4>
+
+                        <div class="form-group">
+                            <label for="business_address_line1" class="required">Street Address Line 1</label>
+                            <input type="text" id="business_address_line1" name="business_address_line1" placeholder="1234 Business Boulevard" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="business_address_line2">Street Address Line 2</label>
+                            <input type="text" id="business_address_line2" name="business_address_line2" placeholder="Suite 500, Floor 5">
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row mixed">
+                                <div>
+                                    <label for="business_city" class="required">City</label>
+                                    <input type="text" id="business_city" name="business_city" placeholder="San Francisco" required>
+                                </div>
+                                <div>
+                                    <label for="business_state" class="required">State</label>
+                                    <select id="business_state" name="business_state" required>
+                                        <option value="">State</option>
+                                        <option value="CA">California</option>
+                                        <option value="NY">New York</option>
+                                        <option value="TX">Texas</option>
+                                        <option value="FL">Florida</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="business_zip" class="required">ZIP Code</label>
+                                    <input type="text" id="business_zip" name="business_zip" placeholder="94105" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row two">
+                                <div>
+                                    <label for="business_phone">Business Phone</label>
+                                    <input type="tel" id="business_phone" name="business_phone" placeholder="(555) 123-4567">
+                                </div>
+                                <div>
+                                    <label for="business_fax">Business Fax</label>
+                                    <input type="tel" id="business_fax" name="business_fax" placeholder="(555) 123-4568">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mailing Address -->
+                    <div class="address-section" id="mailing-address">
+                        <h4>📮 Mailing Address (Correspondence)</h4>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="same_as_primary" name="same_as_primary">
+                            <label for="same_as_primary">Same as Primary Business Address</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mailing_address_line1">Mailing Address Line 1</label>
+                            <input type="text" id="mailing_address_line1" name="mailing_address_line1" placeholder="P.O. Box 12345">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mailing_address_line2">Mailing Address Line 2</label>
+                            <input type="text" id="mailing_address_line2" name="mailing_address_line2" placeholder="PMB 67890">
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row mixed">
+                                <div>
+                                    <label for="mailing_city">City</label>
+                                    <input type="text" id="mailing_city" name="mailing_city" placeholder="San Francisco">
+                                </div>
+                                <div>
+                                    <label for="mailing_state">State</label>
+                                    <select id="mailing_state" name="mailing_state">
+                                        <option value="">State</option>
+                                        <option value="CA">California</option>
+                                        <option value="NY">New York</option>
+                                        <option value="TX">Texas</option>
+                                        <option value="FL">Florida</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="mailing_zip">ZIP Code</label>
+                                    <input type="text" id="mailing_zip" name="mailing_zip" placeholder="94105">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Registered Agent Address -->
+                    <div class="address-section" id="registered-address">
+                        <h4>⚖️ Registered Agent Address (Legal Service)</h4>
+
+                        <div class="form-group">
+                            <div class="form-row two">
+                                <div>
+                                    <label for="agent_name" class="required">Registered Agent Name</label>
+                                    <input type="text" id="agent_name" name="agent_name" placeholder="John Smith" required>
+                                </div>
+                                <div>
+                                    <label for="agent_company">Agent Company</label>
+                                    <input type="text" id="agent_company" name="agent_company" placeholder="Legal Services Inc.">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="agent_address_line1" class="required">Agent Address Line 1</label>
+                            <input type="text" id="agent_address_line1" name="agent_address_line1" placeholder="567 Legal Plaza" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="agent_address_line2">Agent Address Line 2</label>
+                            <input type="text" id="agent_address_line2" name="agent_address_line2" placeholder="Suite 300">
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row mixed">
+                                <div>
+                                    <label for="agent_city" class="required">City</label>
+                                    <input type="text" id="agent_city" name="agent_city" placeholder="Sacramento" required>
+                                </div>
+                                <div>
+                                    <label for="agent_state" class="required">State</label>
+                                    <select id="agent_state" name="agent_state" required>
+                                        <option value="">State</option>
+                                        <option value="CA">California</option>
+                                        <option value="NY">New York</option>
+                                        <option value="TX">Texas</option>
+                                        <option value="FL">Florida</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="agent_zip" class="required">ZIP Code</label>
+                                    <input type="text" id="agent_zip" name="agent_zip" placeholder="95814" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <span style="font-size: 24px;">📧</span>
+                        <div class="section-title">Primary Contact Information</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-row two">
+                            <div>
+                                <label for="contact_first_name" class="required">Contact First Name</label>
+                                <input type="text" id="contact_first_name" name="contact_first_name" placeholder="Jane" required>
+                            </div>
+                            <div>
+                                <label for="contact_last_name" class="required">Contact Last Name</label>
+                                <input type="text" id="contact_last_name" name="contact_last_name" placeholder="Smith" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-row mixed">
+                            <div>
+                                <label for="contact_email" class="required">Business Email</label>
+                                <input type="email" id="contact_email" name="contact_email" placeholder="jane.smith@acme.com" required>
+                            </div>
+                            <div>
+                                <label for="contact_phone" class="required">Contact Phone</label>
+                                <input type="tel" id="contact_phone" name="contact_phone" placeholder="(555) 123-4567" required>
+                            </div>
+                            <div>
+                                <label for="contact_title">Title/Position</label>
+                                <input type="text" id="contact_title" name="contact_title" placeholder="CEO">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Register Business Entity</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Address tab switching
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons and sections
+                document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.address-section').forEach(s => s.classList.remove('active'));
+
+                // Add active class to clicked button
+                this.classList.add('active');
+
+                // Show corresponding section
+                const addressType = this.getAttribute('data-address');
+                document.getElementById(`${addressType}-address`).classList.add('active');
+            });
+        });
+
+        // Same as primary checkbox
+        document.getElementById('same_as_primary').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('mailing_address_line1').value = document.getElementById('business_address_line1').value;
+                document.getElementById('mailing_address_line2').value = document.getElementById('business_address_line2').value;
+                document.getElementById('mailing_city').value = document.getElementById('business_city').value;
+                document.getElementById('mailing_state').value = document.getElementById('business_state').value;
+                document.getElementById('mailing_zip').value = document.getElementById('business_zip').value;
+            }
+        });
+
+        // EIN formatting
+        document.getElementById('ein_number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '-' + value.substring(2, 9);
+            }
+            e.target.value = value;
+        });
+
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Demo form - Business registration would be processed in real application!');
+        });
+    </script>
+</body>
+</html>
